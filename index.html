@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RankUp: Level Your Body</title>
+<meta name="description" content="RankUp turns your real training into a role-playing game. Log a workout and your level, your rank and 16 muscle groups grow. Coming soon to iPhone.">
+<meta name="theme-color" content="#080F10">
+<link rel="canonical" href="https://rankup.live/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rankup.live/">
+<meta property="og:title" content="RankUp: Level Your Body">
+<meta property="og:description" content="You are the character. Real training, real progression. Coming soon to iPhone.">
+<meta property="og:image" content="https://rankup.live/assets/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/icon_64.png">
+<link rel="apple-touch-icon" href="assets/img/icon_180.png">
+<link rel="preload" href="assets/character_colossus.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<div class="atmosphere" aria-hidden="true"></div>
+<a class="skip" href="#train">Skip to content</a>
+
+<header class="top wrap">
+  <a href="#home" aria-label="RankUp, back to top"><img src="assets/img/RankUpLogo.webp" width="78" height="72" alt="RankUp"></a>
+  <a class="capsule" data-store href="#soon">Coming soon</a>
+</header>
+
+<main>
+<section id="home" class="hero wrap" data-tab="home">
+  <div class="copy">
+    <h1>You are the character.</h1>
+    <p class="lead">RankUp turns your real training into a role-playing game. Log a workout and your level, your rank and each of your 16 muscle groups grow with you.</p>
+  </div>
+
+  <div class="stage" role="group" aria-label="Example athlete">
+    <div class="hud">
+      <img id="rankPicture" src="assets/img/rank_master.webp" width="64" height="64" alt="">
+      <div class="hudText">
+        <p><b id="levelText">Level 36</b> <span id="rankText">Master</span></p>
+        <input id="level" type="range" min="1" max="52" value="36" aria-label="Athlete level">
+        <p class="small"><span>Drag to train</span> <span class="mono" id="xpText">122,500 XP</span></p>
+      </div>
+    </div>
+    <div class="figureRow">
+      <div class="side">
+        <div class="stat"><span>Chest</span><b data-muscle="chest">20</b></div>
+        <div class="stat"><span>Lats</span><b data-muscle="lats">19</b></div>
+        <div class="stat"><span>Quadriceps</span><b data-muscle="quads">21</b></div>
+      </div>
+      <div class="figure">
+        <div class="platform tinted" aria-hidden="true"></div>
+        <svg id="figure" viewBox="-6 42 212 404" preserveAspectRatio="xMidYMax meet" role="img" aria-label="The athlete's body, each muscle coloured by its level"></svg>
+      </div>
+      <div class="side">
+        <div class="stat" aria-live="polite"><span id="pickedName">Biceps</span><b id="pickedLevel">17</b><small>Tap a muscle</small></div>
+        <div class="stat"><span>Next rank</span><b id="nextRank">Legend</b><small id="nextLevel">Level 40</small></div>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="segmented" role="group" aria-label="Side">
+        <button data-side="front" aria-pressed="true">Front</button><button data-side="back" aria-pressed="false">Back</button>
+      </div>
+      <div class="chips" role="group" aria-label="Character">
+        <button data-character="colossus" aria-pressed="true">Colossus</button><button data-character="valkyrie" aria-pressed="false">Valkyrie</button><button data-character="vanguard" aria-pressed="false">Vanguard</button><button data-character="nova" aria-pressed="false">Nova</button><button data-character="striker" aria-pressed="false">Striker</button>
+      </div>
+    </div>
+    <p class="note">Example athlete. Muscle Levels are game progression, not body measurements.</p>
+  </div>
+
+  <div class="actions">
+    <a class="primary" data-watch href="#film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>Watch the film</a>
+    <p class="status" data-status>Coming soon on the App Store<small>For iPhone with iOS 18 or later</small></p>
+  </div>
+</section>
+
+<section class="wrap ranks" data-tab="home" aria-labelledby="ranksTitle">
+  <h2 id="ranksTitle">20 ranks, from Iron to Legend</h2>
+  <ol id="ranks"></ol>
+</section>
+
+<section id="train" class="wrap" data-tab="train">
+  <div class="heading">
+    <h2>Say it. Log it.</h2>
+    <p>Talk or type in your own words. RankUp fills in the exercises, sets and weights. You check them, then save.</p>
+  </div>
+  <div class="flow">
+    <div class="step">
+      <div class="rush"><img id="rush" src="assets/img/mascot_idle.webp" width="150" height="150" alt="Rush, the RankUp wolf"><p class="bubble">Let’s log it!</p></div>
+      <div class="card glow said">
+        <h3>You say</h3>
+        <p>“Bench press 5 sets of 5 reps with 85 kg, incline dumbbell press 3 sets of 10 reps with 30 kg, cable fly 3 sets of 12 reps with 15 kg, dips 3 sets of 15 reps”</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="card">
+        <h3>You check</h3>
+        <ul class="exercises" id="exercises"></ul>
+      </div>
+    </div>
+    <div class="step">
+      <div class="card glow recap">
+        <h3>You grow</h3>
+        <div class="reward">
+          <div class="bolt tinted" aria-hidden="true"></div>
+          <p><span>Athlete XP</span><b>+415</b></p>
+          <p class="gold"><span>Rewards</span><b><img src="assets/img/rp.webp" width="26" height="26" alt="">+203</b></p>
+        </div>
+        <dl class="bars">
+          <div style="--w:59%;--c:#FBD85A"><dt>Chest</dt><dd>59%</dd></div>
+          <div style="--w:23%;--c:#9B94F6"><dt>Triceps</dt><dd>23%</dd></div>
+          <div style="--w:18%;--c:#9B94F6"><dt>Front delts</dt><dd>18%</dd></div>
+        </dl>
+        <p class="totals"><span><b>4</b> exercises</span><span><b>14</b> sets</span><span><b>3,565</b> kg</span></p>
+      </div>
+    </div>
+  </div>
+  <ul class="sports" aria-label="Sports">
+    <li>Gym</li><li>Running</li><li>Swimming</li><li>Cycling</li><li>HYROX</li><li>Calisthenics</li>
+  </ul>
+  <p class="note">Voice asks for your OK to use AI first. Typing never needs it. Prefer to log as you lift? Start a live workout with a timer.</p>
+</section>
+
+<section id="quests" class="wrap" data-tab="quests">
+  <div class="heading">
+    <h2>New quests every day</h2>
+    <p>They follow your goals and your week. Rest days never cost you a level or a rank, and resting well is a quest too.</p>
+  </div>
+  <div class="questGrid">
+    <div class="season">
+      <div><p>Season 1</p><h3>Ascension</h3><p>Every climb starts with a first step.</p></div>
+    </div>
+    <div class="quests" id="questList"></div>
+  </div>
+</section>
+
+<section class="wrap" data-tab="quests" aria-labelledby="badgesTitle">
+  <div class="heading">
+    <h2 id="badgesTitle">Every badge is earned</h2>
+    <p>Over 100 to unlock, from Common to Mythic.</p>
+  </div>
+  <ul class="badges" id="badges"></ul>
+</section>
+
+<section id="vault" class="wrap vault" data-tab="quests">
+  <div class="vaultSide">
+    <h2>A Vault you fill by training</h2>
+    <p>Training pays Reward Points. Spend them on how your athlete, your card and the app look. RP can’t be bought.</p>
+    <div class="card themes">
+      <h3>Try a theme on this page</h3>
+      <div id="themes" role="group" aria-label="App theme"></div>
+      <p class="small">Some looks come from seasons or RankUp Pro.</p>
+    </div>
+  </div>
+  <ul class="tiles" id="tiles"></ul>
+</section>
+
+<section id="squad" class="wrap squad" data-tab="squad">
+  <div class="heading">
+    <h2>Your people, no strangers</h2>
+    <p>A private squad of up to 12 friends with one mission a week to finish together. There are no global leaderboards. Your body data and single workouts are never shown.</p>
+  </div>
+  <div class="card glow mission">
+    <div class="missionTop"><div><p class="tag">Weekly mission</p><h3>Together</h3></div><p class="count"><b>5</b> of 8</p></div>
+    <p>Complete 8 workouts as a squad this week. At least two of you must contribute.</p>
+    <div class="bar" style="--w:62.5%"></div>
+    <ul class="members">
+      <li><i style="--ring:url(assets/img/avatar_laurel.webp)">IW</i>Iron Wolf</li>
+      <li><i style="--ring:url(assets/img/avatar_olympus_ring.webp)">MA</i>Maya</li>
+      <li><i style="--ring:url(assets/img/avatar_steel_ring.webp)">LE</i>Leo</li>
+      <li><i style="--ring:url(assets/img/avatar_steel_ring.webp)">SO</i>Sofi</li>
+    </ul>
+    <p class="small">Example squad</p>
+  </div>
+</section>
+
+<section id="profile" class="wrap profile" data-tab="profile">
+  <div class="athleteCard"><img src="assets/img/athlete_card.webp" width="782" height="1386" loading="lazy" alt="Athlete Card of Iron Wolf: level 52, rank Legend, title Unbroken, in the Genesis frame"></div>
+  <div>
+    <h2>Show off your card</h2>
+    <p>Your rank, level, badges and look in one picture, ready to share. Your weight, height and age are never on it.</p>
+    <div class="plans">
+      <div class="card">
+        <h3>Free</h3>
+        <ul><li>Unlimited logging by voice or text</li><li>Levels and ranks in all six sports</li><li>Quests, seasons and badges</li><li>The Reward Vault and squads</li></ul>
+      </div>
+      <div class="card pro">
+        <h3>RankUp Pro</h3>
+        <ul><li>Strength programs that adapt to what you lift</li><li>Custom goals and progress analysis</li><li>The AI coach</li><li>Exclusive cosmetics</li></ul>
+      </div>
+    </div>
+    <p class="note">Pro never boosts XP or ranks. If you cancel, you keep everything you earned.</p>
+  </div>
+</section>
+
+<section id="soon" class="soon" data-tab="profile">
+  <div class="wrap">
+    <figure>
+      <video id="film" controls playsinline preload="none" poster="assets/img/kai_poster.jpg" width="720" height="1280" src="assets/kai.mp4" aria-label="Film: Kai trains from level 3 to Legend"></video>
+    </figure>
+    <div>
+      <img src="assets/img/RankUpLogo.webp" width="196" height="180" loading="lazy" alt="RankUp">
+      <h2>Your next workout is level one.</h2>
+      <p class="status" data-status>Coming soon on the App Store<small>For iPhone with iOS 18 or later</small></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <nav aria-label="Legal"><a href="https://rankup-production-53adcaaa.up.railway.app/privacy">Privacy</a><a href="https://rankup-production-53adcaaa.up.railway.app/support">Support</a></nav>
+  <p>© 2026 Gianmarco Gavazzi. RankUp’s levels and insights are game statistics, not medical advice. HYROX is a trademark of its owner, who is not affiliated with RankUp. App Store and iPhone are trademarks of Apple Inc.</p>
+</footer>
+
+<nav class="tabs" aria-label="Sections">
+  <a href="#train" data-to="train"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 6h2.4v12H5.500zM16.100 6h2.400v12h-2.400zM2.500 8.500h2v7h-2zM19.500 8.500h2v7h-2zM8.900 10.900h6.200v2.200H8.900z"/></svg>Train</a>
+  <a href="#quests" data-to="quests"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 3h12a2.500 2.500 0 0 1 2.500 2.500V15H21v3a3 3 0 0 1-3 3H8.500a3 3 0 0 1-3-3V8H3V4.500A1.500 1.500 0 0 1 4 3zm4.500 4v1.800H15V7zm0 4v1.800H15V11zM10 16.800V18a1.200 1.200 0 0 1-.2.900H18a1 1 0 0 0 1-1v-1.100z"/></svg>Quests</a>
+  <a href="#home" data-to="home" aria-current="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2l8 2.800v6.700c0 4.900-3.300 8.700-8 10.500-4.700-1.800-8-5.600-8-10.500V4.800zm0 2.300v15.300c3.600-1.600 5.900-4.500 5.900-8.200V6.300z"/></svg>Home</a>
+  <a href="#squad" data-to="squad"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.500" r="3.200"/><circle cx="4.900" cy="9" r="2.300"/><circle cx="19.100" cy="9" r="2.300"/><path d="M6.500 19c0-4 2-6.500 5.500-6.500s5.500 2.500 5.500 6.500zM.8 18c0-3.300 1.400-5.300 4.100-5.300.7 0 1.300.1 1.800.4C5.500 14.400 5 16 4.900 18zM23.200 18c0-3.300-1.400-5.300-4.100-5.300-.7 0-1.300.1-1.800.4 1.200 1.300 1.700 2.900 1.800 4.900z"/></svg>Squad</a>
+  <a href="#profile" data-to="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 4.200a3.600 3.600 0 1 0 0 7.200 3.600 3.600 0 0 0 0-7.200zm0 8.600c-2.900 0-5 1.200-6 3a8.300 8.300 0 0 0 12 0c-1-1.800-3.100-3-6-3z"/></svg>Profile</a>
+</nav>
+</body>
+</html>
