@@ -1,4 +1,4 @@
-// RankUp landing page. No libraries, no cookies, no statistics: nothing leaves the visitor's browser.
+// RankUp landing page. No libraries, no cookies. Two things leave the browser (privacy.html): anonymous visit counts and, if sent, the e-mail.
 'use strict';
 
 /** The app's App Store address. Empty = "Coming soon"; once filled in, every status becomes a download link. */
@@ -215,9 +215,55 @@ if (!calm) {
   });
   card.addEventListener('pointerleave', () => { card.style.removeProperty('--ry'); card.style.removeProperty('--rx'); });
 }
+
+// ---- Visits: anonymous PostHog EU events, like the app's (D-155, D-160). The ID lives only in this variable, so it counts visits, not people.
+
+// PostHog's web page needs a version 7 UUID as the session: the time, then random digits.
+const now = Date.now().toString(16).padStart(12, '0');
+const visit = crypto.randomUUID?.().replace(/^.{8}-.{4}-4/, `${now.slice(0, 8)}-${now.slice(8)}-7`);
+function count(event, properties = {}) {
+  if (location.hostname !== 'rankup.live' || !visit || navigator.globalPrivacyControl || navigator.doNotTrack === '1') return;
+  fetch('https://eu.i.posthog.com/i/v0/e/', {
+    method: 'POST', keepalive: true, credentials: 'omit', referrerPolicy: 'no-referrer', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      api_key: 'phc_kQhm9FNzstJpiemeboaomxiEokVhP2auQoenm5FSzhdB', event, distinct_id: visit,
+      properties: { $process_person_profile: false, $geoip_disable: true, $ip: '0.0.0.0', $session_id: visit, $lib: 'rankup-web', $host: 'rankup.live', $pathname: '/', $current_url: 'https://rankup.live/', ...properties },
+    }),
+  }).catch(() => {});
+}
+const query = new URLSearchParams(location.search);
+const from = URL.canParse(document.referrer) ? new URL(document.referrer).hostname : '$direct';
+const confirmed = query.has('confirmed');
+if (confirmed) count('web_notify_confirmed');
+else count('$pageview', { $referring_domain: from, utm_source: (query.get('utm_source') ?? '').slice(0, 40), phone: matchMedia('(max-width: 680px)').matches });
+$('#film').addEventListener('play', () => count('web_film_played'), { once: true });
+
+// ---- "Notify me": straight to the founder's Brevo list, which e-mails a link to confirm. Without this script the form still posts there.
+
+const say = (form, state, text) => { form.dataset.state = state; form.querySelector('[data-say]').textContent = text; };
+$$('[data-notify]').forEach((form) => {
+  if (confirmed) say(form, 'done', 'You’re on the list. We’ll e-mail you when RankUp is out.');
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = form.querySelector('button');
+    button.disabled = true;
+    try {
+      const answer = await fetch(`${form.action}?isAjax=1`, { method: 'POST', body: new FormData(form), credentials: 'omit' });
+      if (!answer.ok || (await answer.json()).success === false) throw new Error();
+      $$('[data-notify]').forEach((each) => say(each, 'done', 'Almost there: tap the link in the e-mail we just sent you.'));
+      count('web_notify_sent');
+    } catch {
+      say(form, 'error', 'That didn’t work. Check the address and try again.');
+    }
+    button.disabled = false;
+  });
+});
+if (confirmed) history.replaceState(null, '', location.pathname);
+
 $('[data-watch]').addEventListener('click', () => { $('#film').play().catch(() => {}); });
 
 if (APP_STORE_URL) {
+  $$('[data-notify]').forEach((form) => form.remove());
   $$('[data-status]').forEach((status) => {
     const link = document.createElement('a');
     link.className = 'status';
